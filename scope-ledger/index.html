@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ScopeLedger: a local project scoping and estimating demo. Define the work, check acceptance criteria and export a clear plan.">
+  <meta name="color-scheme" content="light">
+  <title>ScopeLedger — Make the work clear</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to project</a>
+<div class="app-shell">
+  <aside class="rail" aria-label="Workspace navigation">
+    <a class="brand" href="index.html" aria-label="ScopeLedger home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="7" height="24" rx="2"/><rect x="13" y="4" width="16" height="7" rx="2"/><rect x="13" y="14" width="16" height="5" rx="2"/><rect x="13" y="22" width="10" height="6" rx="2"/></svg><span>ScopeLedger</span></a>
+    <div class="workspace-label">Your workspace</div>
+    <nav><a class="nav-item active" href="#main" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Project scope</a><button class="nav-item" id="settings-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>Project settings</button></nav>
+    <div class="rail-footer"><div class="local-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Stays on your device</div><p>No account. Just your plan.</p><button id="about-button" class="rail-help">About this demo</button></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>Project scope</strong></span><div class="file-actions"><button class="button quiet" id="load-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/></svg>Load JSON</button><button class="button outline" id="save-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-4-4 4 4 4-4M4 15v5h16v-5"/></svg>Save JSON</button></div><input type="file" id="file-input" accept=".json,application/json" hidden aria-label="Choose a project JSON file"></header>
+    <main id="main" tabindex="-1">
+      <section class="project-heading" aria-labelledby="project-name"><div><h1 id="project-name">A thoughtful portfolio</h1><p id="project-brief">A focused portfolio site with selected work, a clear introduction and an easy way to get in touch.</p><div class="project-meta"><span class="sample-label" id="sample-label">Sample project</span><span id="save-state">Saved on this device</span></div></div><button class="button outline" id="settings-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 5 5M4 20l4-1L20 7a2.8 2.8 0 00-4-4L4 15z"/></svg>Edit project</button></section>
+      <div class="work-grid">
+        <section class="scope-panel" aria-labelledby="scope-heading">
+          <div class="section-heading"><div><h2 id="scope-heading">Define the work</h2><p>Include what matters. Make “done” explicit.</p></div><button class="button primary" id="add-task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add task</button></div>
+          <div class="scenario-bar"><div role="group" aria-label="Scope scenario" class="segmented"><button data-scenario="essential" aria-pressed="true">Essential</button><button data-scenario="complete" aria-pressed="false">Complete</button><button data-scenario="custom" aria-pressed="false">Custom</button></div><span id="included-count">4 of 5 included</span></div>
+          <p class="scenario-note" id="scenario-note">Core work only. Optional tasks stay out of the estimate.</p>
+          <div class="list-head" aria-hidden="true"><span>Deliverable</span><span>Hours</span><span>Estimate</span></div>
+          <div id="tasks" class="task-list"></div>
+          <div class="list-footer"><span id="scope-footnote">Select a task to edit its acceptance criteria.</span><button id="add-task-footer" class="text-button">Add another task</button></div>
+          <section class="scope-review" aria-labelledby="review-heading"><div class="review-symbol" id="review-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v1"/></svg></div><div><h3 id="review-heading">One detail to clarify</h3><p id="review-description">Add acceptance criteria before sharing the scope.</p><div id="review-actions"></div></div></section>
+        </section>
+        <aside class="estimate-panel" aria-labelledby="estimate-heading">
+          <div class="estimate-header"><h2 id="estimate-heading">Project estimate</h2><span class="draft-label">Draft</span></div>
+          <div class="assumption-summary"><span id="rate-summary">$40.00 / hour</span><button id="rates-button" class="text-button">Edit rates</button></div>
+          <div class="estimate-lines" id="estimate-lines"></div>
+          <dl class="totals"><div><dt>Included work <span id="hours-summary">16.5 h</span></dt><dd id="base-total">$660.00</dd></div><div><dt>Scope buffer <span id="buffer-summary">15%</span></dt><dd id="buffer-total">$99.00</dd></div><div class="grand-total"><dt>Total estimate</dt><dd id="grand-total">$759.00</dd></div></dl>
+          <p class="estimate-explanation">Hours × rate, plus your scope buffer.<br>Taxes and external costs are not included.</p>
+          <button class="button primary export-button" id="export-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-4-4 4 4 4-4M4 15v5h16v-5"/></svg>Export estimate CSV</button>
+          <div class="estimate-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 118 0c-1 1-1 2-1 2H9s0-1-1-2z"/></svg><p>A good estimate starts with clear boundaries. Keep optional work separate until it’s agreed.</p></div>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>A little clarity before the work begins.</span><button class="text-button" id="reset-button">Reset sample</button></footer>
+    </main>
+  </div>
+</div>
+<div class="toast" id="notice" role="status" aria-live="polite" hidden><span id="notice-text"></span><button id="undo-button" hidden>Undo</button><button id="dismiss-notice" aria-label="Dismiss notification"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+
+<dialog id="task-dialog" aria-labelledby="task-dialog-title"><form id="task-form" novalidate><div class="dialog-heading"><h2 id="task-dialog-title">Add task</h2><button type="button" class="icon-button" data-close="task-dialog" aria-label="Close task editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><p class="dialog-intro">Describe the outcome, then define how you’ll know it’s done.</p><label for="task-title">Task title</label><input id="task-title" name="title" maxlength="120" required autocomplete="off" placeholder="e.g. Responsive contact page"><div class="form-row"><div><label for="task-hours">Estimated hours</label><input id="task-hours" name="hours" type="number" min="0.25" max="1000" step="0.25" required value="1" inputmode="decimal"></div><label class="checkbox-field"><input id="task-optional" name="optional" type="checkbox"><span>Optional work<small>Excluded from Essential scope</small></span></label></div><label for="task-criteria">Acceptance criteria <span class="label-note">One per line</span></label><textarea id="task-criteria" name="criteria" rows="5" maxlength="10020" placeholder="The page works at 360 px and desktop widths.&#10;Every field has a visible label."></textarea><p class="field-hint">You can leave this blank while planning. Scope review will flag it.</p><p class="form-error" id="task-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" id="delete-task" class="button danger quiet">Delete task</button><span class="spacer"></span><button type="button" class="button outline" data-close="task-dialog">Cancel</button><button type="submit" class="button primary">Save task</button></div></form></dialog>
+
+<dialog id="settings-dialog" aria-labelledby="settings-title"><form id="settings-form" novalidate><div class="dialog-heading"><h2 id="settings-title">Project settings</h2><button type="button" class="icon-button" data-close="settings-dialog" aria-label="Close project settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><label for="project-title-input">Project name</label><input id="project-title-input" name="name" maxlength="100" required><label for="project-brief-input">Brief</label><textarea id="project-brief-input" name="brief" rows="3" maxlength="500"></textarea><div class="form-row"><div><label for="project-rate">Hourly rate</label><input id="project-rate" name="rate" type="number" min="0.01" max="10000" step="0.01" required inputmode="decimal"></div><div><label for="project-currency">Currency</label><select id="project-currency" name="currency"><option value="USD">USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound</option><option value="ILS">ILS — Shekel</option></select></div></div><p class="field-hint">Changing currency relabels amounts; it does not convert them.</p><label for="project-buffer">Scope buffer (%)</label><input id="project-buffer" name="buffer" type="number" min="0" max="100" step="1" required inputmode="decimal"><p class="field-hint">An extra allowance you set for uncertainty, from 0 to 100%.</p><p class="form-error" id="settings-error" role="alert" hidden></p><div class="dialog-actions"><span class="spacer"></span><button type="button" class="button outline" data-close="settings-dialog">Cancel</button><button type="submit" class="button primary">Save settings</button></div></form></dialog>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="dialog-heading"><h2 id="confirm-title">Replace this project?</h2><button type="button" class="icon-button" data-close="confirm-dialog" aria-label="Close confirmation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><p id="confirm-description"></p><p class="field-hint">Save a JSON copy first if you want to keep your current plan.</p><div class="dialog-actions"><button class="button outline" data-close="confirm-dialog">Cancel</button><button class="button primary" id="confirm-replace">Replace project</button></div></dialog>
+
+<dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-heading"><h2 id="about-title">About ScopeLedger</h2><button type="button" class="icon-button" data-close="about-dialog" aria-label="Close about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><p>A small tool for making project boundaries understandable. Include tasks, write acceptance criteria and compare an essential scope with the complete plan.</p><h3>Your data stays here</h3><p>Changes are saved in this browser when local storage is available. Save JSON to keep a portable backup; CSV opens in spreadsheet software. No files are uploaded.</p><h3>A portfolio demonstration</h3><p>This AI-assisted demo uses an illustrative project. It does not represent a real client engagement, paid experience or a promise of earnings. Estimates are planning examples, not financial advice.</p><h3>Keyboard shortcuts</h3><p>Use Tab to move through controls and Space to toggle inclusion. Escape closes an open dialog. Task titles open the editor.</p><div class="dialog-actions"><button class="button primary" data-close="about-dialog">Got it</button></div></dialog>
+<noscript><div class="no-script">ScopeLedger needs JavaScript for local editing and export. Please enable it and reload.</div></noscript>
+</body>
+</html>

@@ -1,0 +1,112 @@
+[
+  {
+    "sourceRow": 4,
+    "sourceLine": 4,
+    "reasons": [
+      {
+        "code": "duplicate_key",
+        "duplicateOfSourceRow": 2
+      }
+    ],
+    "original": {
+      "Product Code": "A-01",
+      "Product Name": "Duplicate box",
+      "Location": "Shelf 9",
+      "Note": "Retain this duplicate in rejected.json"
+    },
+    "transformed": {
+      "sku": "A-01",
+      "name": "Duplicate box",
+      "location": "Shelf 9",
+      "note": "Retain this duplicate in rejected.json"
+    }
+  },
+  {
+    "sourceRow": 5,
+    "sourceLine": 5,
+    "reasons": [
+      {
+        "code": "missing_required",
+        "field": "sku"
+      },
+      {
+        "code": "missing_dedup_key",
+        "field": "sku"
+      }
+    ],
+    "original": {
+      "Product Code": "",
+      "Product Name": "Missing code",
+      "Location": "Shelf 3",
+      "Note": "Needs review"
+    },
+    "transformed": {
+      "sku": "",
+      "name": "Missing code",
+      "location": "Shelf 3",
+      "note": "Needs review"
+    }
+  },
+  {
+    "sourceRow": 6,
+    "sourceLine": 6,
+    "reasons": [
+      {
+        "code": "missing_required",
+        "field": "name"
+      }
+    ],
+    "original": {
+      "Product Code": "A-03",
+      "Product Name": "",
+      "Location": "Shelf 4",
+      "Note": "Missing name"
+    },
+    "transformed": {
+      "sku": "A-03",
+      "name": "",
+      "location": "Shelf 4",
+      "note": "Missing name"
+    }
+  },
+  {
+    "sourceRow": 9,
+    "sourceLine": 10,
+    "reasons": [
+      {
+        "code": "duplicate_key",
+        "duplicateOfSourceRow": 8
+      }
+    ],
+    "original": {
+      "Product Code": "café-05",
+      "Product Name": "Duplicate notebook",
+      "Location": "Shelf 7",
+      "Note": "Decomposed Unicode key"
+    },
+    "transformed": {
+      "sku": "café-05",
+      "name": "Duplicate notebook",
+      "location": "Shelf 7",
+      "note": "Decomposed Unicode key"
+    }
+  },
+  {
+    "sourceRow": 10,
+    "sourceLine": 11,
+    "reasons": [
+      {
+        "code": "column_count",
+        "expected": 4,
+        "actual": 5
+      }
+    ],
+    "original": [
+      "A-06",
+      "Binder",
+      "Shelf 8",
+      "Extra cell",
+      "Do not silently truncate"
+    ]
+  }
+]

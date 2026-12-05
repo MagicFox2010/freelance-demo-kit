@@ -1,0 +1,11 @@
+Product Code,Product Name,Location,Note
+ A-01 , Storage box , Shelf 1 ,Synthetic demonstration
+A-02,"Label, blue",Shelf 2,"Pack says ""fragile"""
+A-01,Duplicate box,Shelf 9,Retain this duplicate in rejected.json
+,Missing code,Shelf 3,Needs review
+A-03,,Shelf 4,Missing name
+קופסה-04,קופסה,Shelf 5,"Two lines
+inside one field"
+café-05,Notebook,Shelf 6,Composed Unicode key
+café-05,Duplicate notebook,Shelf 7,Decomposed Unicode key
+A-06,Binder,Shelf 8,Extra cell,Do not silently truncate

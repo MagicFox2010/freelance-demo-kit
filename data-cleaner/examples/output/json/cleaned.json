@@ -1,0 +1,26 @@
+[
+  {
+    "sku": "A-01",
+    "name": "Storage box",
+    "location": "Shelf 1",
+    "note": "Synthetic demonstration"
+  },
+  {
+    "sku": "A-02",
+    "name": "Label, blue",
+    "location": "Shelf 2",
+    "note": "Pack says \"fragile\""
+  },
+  {
+    "sku": "קופסה-04",
+    "name": "קופסה",
+    "location": "Shelf 5",
+    "note": "Two lines\ninside one field"
+  },
+  {
+    "sku": "café-05",
+    "name": "Notebook",
+    "location": "Shelf 6",
+    "note": "Composed Unicode key"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "format": "json",
+  "columns": [
+    "sku",
+    "name",
+    "location",
+    "note"
+  ],
+  "config": {
+    "trim": true,
+    "columnMap": {
+      "Product Code": "sku",
+      "Product Name": "name",
+      "Location": "location",
+      "Note": "note"
+    },
+    "dedupKey": [
+      "sku"
+    ],
+    "requiredFields": [
+      "sku",
+      "name"
+    ],
+    "unicodeNormalization": "NFC"
+  },
+  "counts": {
+    "inputRows": 9,
+    "acceptedRows": 4,
+    "rejectedRows": 5,
+    "duplicateRows": 2,
+    "invalidRows": 3,
+    "trimmedCells": 3,
+    "unicodeNormalizedCells": 1,
+    "renamedColumns": 4
+  },
+  "reasonCounts": {
+    "duplicate_key": 2,
+    "missing_required": 2,
+    "missing_dedup_key": 1,
+    "non_flat_object": 1
+  },
+  "input": {
+    "filename": "inventory.json",
+    "bytes": 1074,
+    "sha256": "76b8a318a97a2638a4c9da1046ff839a93b09675a5f62483a7a6a774c8b27ea6"
+  },
+  "configSha256": "e9d44ab51805505a0838bfc70386a70399d011e8bad900d38cb7dbc462e1681f"
+}

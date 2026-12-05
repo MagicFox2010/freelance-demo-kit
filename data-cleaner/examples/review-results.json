@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-05T17:23:25.641Z",
+  "reviewer": "Separate Codex agent; automated review, no human validation",
+  "runtime": "v24.19.0",
+  "hashes": {
+    "cleaner": "75dd16a813cffcfafe0dd900b896e99f3873efb97b78d156202ba4367e6d1528",
+    "cli": "55e927dbcdb139074fa740319c4c166ad1149bc7c3566c83a3987f948b33aa54"
+  },
+  "results": [
+    {
+      "name": "quoted commas/quotes/CRLF and Hebrew survive CLI; every byte of input is unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "wrong-width record keeps ALL extra values in rejected JSON",
+      "result": "PASS"
+    },
+    {
+      "name": "unterminated quote fails before output directory exists",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate escaped config keys fail before output directory exists",
+      "result": "PASS"
+    },
+    {
+      "name": "existing output directory and its sentinel are never overwritten",
+      "result": "PASS"
+    },
+    {
+      "name": "formula-like values remain exact data, with no evaluation or silent sanitization",
+      "result": "PASS"
+    },
+    {
+      "name": "invalid nested JSON is preserved in rejection, not truncated",
+      "result": "PASS"
+    },
+    {
+      "name": "negative JSON zero cannot be silently serialized or deduplicated as positive zero",
+      "result": "PASS"
+    },
+    {
+      "name": "CLI removes only the encoding BOM; genuine initial U+FEFF in a CSV header is retained",
+      "result": "PASS"
+    },
+    {
+      "name": "double-BOM JSON fails consistently with the library",
+      "result": "PASS"
+    },
+    {
+      "name": "seeded CSV stress round-trip: 1000 rows with quotes, CR/LF, empty strings and Unicode",
+      "result": "PASS"
+    }
+  ],
+  "pass": 11,
+  "fail": 0,
+  "limits": "Bounded review of public interfaces and local files. Formula text is intentionally preserved, not spreadsheet-safe. No security certification or concurrency-race testing.",
+  "publicationNote": "Workspace-specific absolute paths removed; test results, source hashes, and limitations unchanged."
+}

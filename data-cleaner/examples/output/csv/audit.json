@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "format": "csv",
+  "columns": [
+    "sku",
+    "name",
+    "location",
+    "note"
+  ],
+  "config": {
+    "trim": true,
+    "columnMap": {
+      "Product Code": "sku",
+      "Product Name": "name",
+      "Location": "location",
+      "Note": "note"
+    },
+    "dedupKey": [
+      "sku"
+    ],
+    "requiredFields": [
+      "sku",
+      "name"
+    ],
+    "unicodeNormalization": "NFC"
+  },
+  "counts": {
+    "inputRows": 9,
+    "acceptedRows": 4,
+    "rejectedRows": 5,
+    "duplicateRows": 2,
+    "invalidRows": 3,
+    "trimmedCells": 3,
+    "unicodeNormalizedCells": 1,
+    "renamedColumns": 4
+  },
+  "reasonCounts": {
+    "duplicate_key": 2,
+    "missing_required": 2,
+    "missing_dedup_key": 1,
+    "column_count": 1
+  },
+  "input": {
+    "filename": "inventory.csv",
+    "bytes": 499,
+    "sha256": "a532565e3dfa1a2c63a9c594cf71274f359f261fbfeff611972a7e95d302418c"
+  },
+  "configSha256": "e9d44ab51805505a0838bfc70386a70399d011e8bad900d38cb7dbc462e1681f"
+}

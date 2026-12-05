@@ -1,0 +1,7 @@
+{
+  "trim": true,
+  "columnMap": { "Product Code": "sku", "Product Name": "name", "Location": "location", "Note": "note" },
+  "dedupKey": ["sku"],
+  "requiredFields": ["sku", "name"],
+  "unicodeNormalization": "NFC"
+}

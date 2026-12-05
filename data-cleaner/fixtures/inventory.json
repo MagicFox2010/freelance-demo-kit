@@ -1,0 +1,11 @@
+[
+  { "Product Code": " A-01 ", "Product Name": " Storage box ", "Location": " Shelf 1 ", "Note": "Synthetic demonstration" },
+  { "Product Code": "A-02", "Product Name": "Label, blue", "Location": "Shelf 2", "Note": "Pack says \"fragile\"" },
+  { "Product Code": "A-01", "Product Name": "Duplicate box", "Location": "Shelf 9", "Note": "Retain this duplicate in rejected.json" },
+  { "Product Name": "Missing code", "Location": "Shelf 3", "Note": "Needs review" },
+  { "Product Code": "A-03", "Product Name": null, "Location": "Shelf 4", "Note": "Missing name" },
+  { "Product Code": "קופסה-04", "Product Name": "קופסה", "Location": "Shelf 5", "Note": "Two lines\ninside one field" },
+  { "Product Code": "café-05", "Product Name": "Notebook", "Location": "Shelf 6", "Note": "Composed Unicode key" },
+  { "Product Code": "café-05", "Product Name": "Duplicate notebook", "Location": "Shelf 7", "Note": "Decomposed Unicode key" },
+  { "Product Code": "A-06", "Product Name": "Binder", "Location": { "bin": "Shelf 8" }, "Note": "Nested object requires review" }
+]

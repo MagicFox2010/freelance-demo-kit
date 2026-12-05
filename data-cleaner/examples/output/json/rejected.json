@@ -1,0 +1,104 @@
+[
+  {
+    "sourceRow": 3,
+    "reasons": [
+      {
+        "code": "duplicate_key",
+        "duplicateOfSourceRow": 1
+      }
+    ],
+    "original": {
+      "Product Code": "A-01",
+      "Product Name": "Duplicate box",
+      "Location": "Shelf 9",
+      "Note": "Retain this duplicate in rejected.json"
+    },
+    "transformed": {
+      "sku": "A-01",
+      "name": "Duplicate box",
+      "location": "Shelf 9",
+      "note": "Retain this duplicate in rejected.json"
+    }
+  },
+  {
+    "sourceRow": 4,
+    "reasons": [
+      {
+        "code": "missing_required",
+        "field": "sku"
+      },
+      {
+        "code": "missing_dedup_key",
+        "field": "sku"
+      }
+    ],
+    "original": {
+      "Product Name": "Missing code",
+      "Location": "Shelf 3",
+      "Note": "Needs review"
+    },
+    "transformed": {
+      "name": "Missing code",
+      "location": "Shelf 3",
+      "note": "Needs review"
+    }
+  },
+  {
+    "sourceRow": 5,
+    "reasons": [
+      {
+        "code": "missing_required",
+        "field": "name"
+      }
+    ],
+    "original": {
+      "Product Code": "A-03",
+      "Product Name": null,
+      "Location": "Shelf 4",
+      "Note": "Missing name"
+    },
+    "transformed": {
+      "sku": "A-03",
+      "name": null,
+      "location": "Shelf 4",
+      "note": "Missing name"
+    }
+  },
+  {
+    "sourceRow": 8,
+    "reasons": [
+      {
+        "code": "duplicate_key",
+        "duplicateOfSourceRow": 7
+      }
+    ],
+    "original": {
+      "Product Code": "café-05",
+      "Product Name": "Duplicate notebook",
+      "Location": "Shelf 7",
+      "Note": "Decomposed Unicode key"
+    },
+    "transformed": {
+      "sku": "café-05",
+      "name": "Duplicate notebook",
+      "location": "Shelf 7",
+      "note": "Decomposed Unicode key"
+    }
+  },
+  {
+    "sourceRow": 9,
+    "reasons": [
+      {
+        "code": "non_flat_object"
+      }
+    ],
+    "original": {
+      "Product Code": "A-06",
+      "Product Name": "Binder",
+      "Location": {
+        "bin": "Shelf 8"
+      },
+      "Note": "Nested object requires review"
+    }
+  }
+]

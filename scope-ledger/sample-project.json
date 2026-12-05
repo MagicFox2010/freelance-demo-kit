@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "name": "A thoughtful portfolio",
+  "brief": "A focused portfolio site with selected work, a clear introduction and an easy way to get in touch.",
+  "currency": "USD",
+  "rate": 40,
+  "buffer": 15,
+  "scenario": "essential",
+  "tasks": [
+    {
+      "id": "scope",
+      "title": "Structure & content outline",
+      "hours": 2,
+      "included": true,
+      "optional": false,
+      "criteria": [
+        "Page sections and navigation are documented.",
+        "Final copy and image requirements are listed."
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Responsive page build",
+      "hours": 8,
+      "included": true,
+      "optional": false,
+      "criteria": [
+        "Layout works from 360 px to wide desktop screens.",
+        "Work samples and contact links are keyboard accessible."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact form integration",
+      "hours": 3,
+      "included": true,
+      "optional": false,
+      "criteria": []
+    },
+    {
+      "id": "qa",
+      "title": "Accessibility & browser review",
+      "hours": 3.5,
+      "included": true,
+      "optional": false,
+      "criteria": [
+        "Keyboard order, labels and text contrast are checked.",
+        "Primary flows are reviewed in two browser engines."
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "Privacy-friendly analytics",
+      "hours": 1.5,
+      "included": false,
+      "optional": true,
+      "criteria": [
+        "Only the agreed page events are tracked.",
+        "Privacy copy describes the chosen analytics setup."
+      ]
+    }
+  ]
+}
