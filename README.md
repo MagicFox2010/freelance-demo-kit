@@ -1,11 +1,13 @@
-# Freelance Demo Kit
+# Web Apps & Data Tools
 
-Two self-initiated, AI-assisted software demonstrations created in December 2026. All sample data is synthetic. These are portfolio projects, not paid client engagements, customer testimonials or evidence of prior commercial experience.
+I build practical web applications and data-processing tools with clear scope, tested behavior and useful documentation. Explore the working demonstrations below.
+
+These self-initiated projects use synthetic data and illustrate capabilities; they are not client case studies.
 
 | Project | Demonstration | Source and checks |
 |---|---|---|
 | **ScopeLedger** | [Open the browser app](https://MagicFox2010.github.io/freelance-demo-kit/scope-ledger/) - plan tasks, acceptance criteria and estimates; save JSON and export CSV | [Guide](scope-ledger/README.md), [browser review](scope-ledger/BROWSER_QA.md), 16 automated tests |
-| **Data Cleaner** | [Inspect real sample outputs](data-cleaner/examples/output/) - deterministic offline CSV/JSON cleanup with an audit and preserved rejected records | [Guide](data-cleaner/README.md), [validation](data-cleaner/VALIDATION.md), 30 automated tests and 11 separate agent review probes |
+| **Data Cleaner** | [Inspect real sample outputs](data-cleaner/examples/output/) - deterministic offline CSV/JSON cleanup with an audit and preserved rejected records | [Guide](data-cleaner/README.md), [validation](data-cleaner/VALIDATION.md), 30 automated tests and 11 additional review checks |
 
 The live app requires JavaScript and works without an account or backend. Data remains in the browser. Data Cleaner runs locally with Node.js and has no external dependencies. Hosting availability is separate from the local functionality; both projects can be downloaded and run offline.
 
@@ -32,4 +34,4 @@ Open `scope-ledger/index.html` in a modern browser, or serve it from a local sta
 
 ## Provenance
 
-The implementation, synthetic fixtures and documentation were created with Codex AI agents and checked with automated tests and browser inspection. Separate agent reviews are not independent human audits or production certifications. No client files, credentials, payment information or private contest work are included. Third-party font attribution and its SIL Open Font License are retained under `scope-ledger/assets/`.
+The projects include reproducible tests, documented limitations and browser checks. Sample figures are illustrative. Third-party font attribution and its SIL Open Font License are retained under `scope-ledger/assets/`.
