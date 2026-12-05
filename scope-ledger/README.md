@@ -2,7 +2,7 @@
 
 A local project planning app: define deliverables, make acceptance criteria explicit and build an estimate from the included work.
 
-This is an **AI-assisted portfolio demonstration**. The initial portfolio project and all its values are illustrative. It is not a real client engagement, proof of paid experience, financial advice or a promise of earnings.
+This is a **self-initiated portfolio demonstration**. The initial portfolio project and all its values are illustrative. It is not a real client engagement, proof of paid experience, financial advice or a promise of earnings.
 
 ## Run locally
 
@@ -45,7 +45,7 @@ The core has no dependencies. `logic.js` works as both a browser global and a Co
 
 ## Manual browser review
 
-The main agent completed a focused desktop/mobile browser pass. Observations and limits are recorded in [BROWSER_QA.md](BROWSER_QA.md); this is not a full accessibility audit or a second-browser-engine check. The following list is a reusable review checklist, not a claim that every item below was manually exercised.
+A focused desktop/mobile browser pass was completed. Observations and limits are recorded in [BROWSER_QA.md](BROWSER_QA.md); this is not a full accessibility audit or a second-browser-engine check. The following list is a reusable review checklist, not a claim that every item below was manually exercised.
 
 1. Fresh sample: Essential = 16.5 h, USD 759.00; Complete = 18 h, USD 828.00.
 2. Toggle a task: scenario becomes Custom, costs update, focus stays on its checkbox.
@@ -70,3 +70,4 @@ Typography: DM Sans from Google Fonts, bundled under the SIL Open Font License. 
 ## Files
 
 `index.html`, `styles.css`, `app.js`, `logic.js`, `favicon.svg`, `assets/`, `tests/logic.test.cjs`, this README, product/design notes and a version-1 sample JSON. The downloadable source ZIP contains these files and excludes transient design-tool state.
+

@@ -8,6 +8,9 @@ These self-initiated projects use synthetic data and illustrate capabilities; th
 |---|---|---|
 | **ScopeLedger** | [Open the browser app](https://MagicFox2010.github.io/freelance-demo-kit/scope-ledger/) - plan tasks, acceptance criteria and estimates; save JSON and export CSV | [Guide](scope-ledger/README.md), [browser review](scope-ledger/BROWSER_QA.md), 16 automated tests |
 | **Data Cleaner** | [Inspect real sample outputs](data-cleaner/examples/output/) - deterministic offline CSV/JSON cleanup with an audit and preserved rejected records | [Guide](data-cleaner/README.md), [validation](data-cleaner/VALIDATION.md), 30 automated tests and 11 additional review checks |
+| **Signal Desk** | [Try the sales dashboard](https://magicfox2010.github.io/freelance-demo-kit/signal-desk/) with CSV import, date and product filters, refunds and export | [Guide](signal-desk/README.md), [screenshot](screenshots/signal-desk-desktop.png), 18 automated tests |
+| **FormRelay** | [Browse the sample inbox](https://magicfox2010.github.io/freelance-demo-kit/form-relay/). Run locally to submit requests and change statuses. | [Guide](form-relay/README.md), [screenshot](screenshots/form-relay-desktop.png), 15 HTTP integration tests |
+| **Serein** | [Try the French storefront](https://magicfox2010.github.io/freelance-demo-kit/serein-store/) with search, cart and quote export | [Guide](serein-store/README.md), [screenshots](serein-store/VALIDATION.md), 19 automated tests and 13 browser scenarios |
 
 The live app requires JavaScript and works without an account or backend. Data remains in the browser. Data Cleaner runs locally with Node.js and has no external dependencies. Hosting availability is separate from the local functionality; both projects can be downloaded and run offline.
 

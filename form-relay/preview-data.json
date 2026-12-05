@@ -1,0 +1,432 @@
+{
+  "counts": {
+    "blocked": 1,
+    "cancelled": 0,
+    "completed": 1,
+    "in_progress": 1,
+    "new": 3,
+    "triaged": 2
+  },
+  "demo": "Synthetic read-only examples. No real customers or deliveries.",
+  "details": {
+    "FR-0001": {
+      "allowed_transitions": [
+        "triaged",
+        "cancelled"
+      ],
+      "events": [
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": null,
+          "id": 1,
+          "kind": "created",
+          "note": "Received through the local intake API.",
+          "to_status": "new"
+        }
+      ],
+      "request": {
+        "company": "Cedar Studio",
+        "created_at": "2026-12-05T09:00:00.000Z",
+        "email": "maya@example.test",
+        "id": "FR-0001",
+        "message": "Connect our invoice intake to a clean review queue. We need required fields, duplicate protection and a reliable CSV handoff before anything reaches accounting.",
+        "name": "Maya Reed",
+        "priority": "high",
+        "service": "Automation",
+        "status": "new",
+        "updated_at": "2026-12-05T10:00:00.000Z",
+        "version": 1
+      }
+    },
+    "FR-0002": {
+      "allowed_transitions": [
+        "triaged",
+        "cancelled"
+      ],
+      "events": [
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": null,
+          "id": 2,
+          "kind": "created",
+          "note": "Received through the local intake API.",
+          "to_status": "new"
+        }
+      ],
+      "request": {
+        "company": "Fieldwork Supply",
+        "created_at": "2026-12-05T09:00:00.000Z",
+        "email": "noah@example.test",
+        "id": "FR-0002",
+        "message": "Standardise a product spreadsheet before importing it. Highlight missing SKUs, inconsistent prices and duplicate rows without silently deleting data.",
+        "name": "Noah Ellis",
+        "priority": "normal",
+        "service": "Data cleanup",
+        "status": "new",
+        "updated_at": "2026-12-05T10:00:00.000Z",
+        "version": 1
+      }
+    },
+    "FR-0003": {
+      "allowed_transitions": [
+        "in_progress",
+        "cancelled"
+      ],
+      "events": [
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": null,
+          "id": 3,
+          "kind": "created",
+          "note": "Received through the local intake API.",
+          "to_status": "new"
+        },
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": "new",
+          "id": 4,
+          "kind": "status_changed",
+          "note": "Synthetic demo progression.",
+          "to_status": "triaged"
+        }
+      ],
+      "request": {
+        "company": "Morrow Books",
+        "created_at": "2026-12-05T09:00:00.000Z",
+        "email": "sofia@example.test",
+        "id": "FR-0003",
+        "message": "Create a focused page for our sample book club. Include the schedule, a short introduction and a clear enquiry form that works on a phone.",
+        "name": "Sofia Park",
+        "priority": "normal",
+        "service": "Website",
+        "status": "triaged",
+        "updated_at": "2026-12-05T10:00:00.000Z",
+        "version": 2
+      }
+    },
+    "FR-0004": {
+      "allowed_transitions": [
+        "blocked",
+        "completed",
+        "cancelled"
+      ],
+      "events": [
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": null,
+          "id": 5,
+          "kind": "created",
+          "note": "Received through the local intake API.",
+          "to_status": "new"
+        },
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": "new",
+          "id": 6,
+          "kind": "status_changed",
+          "note": "Synthetic demo progression.",
+          "to_status": "triaged"
+        },
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": "triaged",
+          "id": 7,
+          "kind": "status_changed",
+          "note": "Synthetic demo progression.",
+          "to_status": "in_progress"
+        }
+      ],
+      "request": {
+        "company": "Northline Workshop",
+        "created_at": "2026-12-05T09:00:00.000Z",
+        "email": "leo@example.test",
+        "id": "FR-0004",
+        "message": "Turn workshop enquiry emails into structured requests for review. A first version should accept manual input and export records without sending any emails.",
+        "name": "Leo Morgan",
+        "priority": "high",
+        "service": "Automation",
+        "status": "in_progress",
+        "updated_at": "2026-12-05T10:00:00.000Z",
+        "version": 3
+      }
+    },
+    "FR-0005": {
+      "allowed_transitions": [],
+      "events": [
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": null,
+          "id": 8,
+          "kind": "created",
+          "note": "Received through the local intake API.",
+          "to_status": "new"
+        },
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": "new",
+          "id": 9,
+          "kind": "status_changed",
+          "note": "Synthetic demo progression.",
+          "to_status": "triaged"
+        },
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": "triaged",
+          "id": 10,
+          "kind": "status_changed",
+          "note": "Synthetic demo progression.",
+          "to_status": "in_progress"
+        },
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": "in_progress",
+          "id": 11,
+          "kind": "status_changed",
+          "note": "Synthetic demo progression.",
+          "to_status": "completed"
+        }
+      ],
+      "request": {
+        "company": "Spruce Collective",
+        "created_at": "2026-12-05T09:00:00.000Z",
+        "email": "amira@example.test",
+        "id": "FR-0005",
+        "message": "Review a synthetic contact list and produce a report of invalid email addresses. Keep an original copy and explain every change in a separate file.",
+        "name": "Amira Cole",
+        "priority": "low",
+        "service": "Data cleanup",
+        "status": "completed",
+        "updated_at": "2026-12-05T10:00:00.000Z",
+        "version": 4
+      }
+    },
+    "FR-0006": {
+      "allowed_transitions": [
+        "in_progress",
+        "cancelled"
+      ],
+      "events": [
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": null,
+          "id": 12,
+          "kind": "created",
+          "note": "Received through the local intake API.",
+          "to_status": "new"
+        },
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": "new",
+          "id": 13,
+          "kind": "status_changed",
+          "note": "Synthetic demo progression.",
+          "to_status": "triaged"
+        },
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": "triaged",
+          "id": 14,
+          "kind": "status_changed",
+          "note": "Synthetic demo progression.",
+          "to_status": "in_progress"
+        },
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": "in_progress",
+          "id": 15,
+          "kind": "status_changed",
+          "note": "Synthetic demo progression.",
+          "to_status": "blocked"
+        }
+      ],
+      "request": {
+        "company": "Common Table",
+        "created_at": "2026-12-05T09:00:00.000Z",
+        "email": "ethan@example.test",
+        "id": "FR-0006",
+        "message": "Build a small event page with accessible navigation. The sample copy and image selections are still awaiting review before the next implementation step.",
+        "name": "Ethan Rivers",
+        "priority": "normal",
+        "service": "Website",
+        "status": "blocked",
+        "updated_at": "2026-12-05T10:00:00.000Z",
+        "version": 4
+      }
+    },
+    "FR-0007": {
+      "allowed_transitions": [
+        "in_progress",
+        "cancelled"
+      ],
+      "events": [
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": null,
+          "id": 16,
+          "kind": "created",
+          "note": "Received through the local intake API.",
+          "to_status": "new"
+        },
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": "new",
+          "id": 17,
+          "kind": "status_changed",
+          "note": "Synthetic demo progression.",
+          "to_status": "triaged"
+        }
+      ],
+      "request": {
+        "company": "Forma Objects",
+        "created_at": "2026-12-05T09:00:00.000Z",
+        "email": "ava@example.test",
+        "id": "FR-0007",
+        "message": "Document the steps in our sample order-review process and identify a useful first automation. The output should be a short checklist and a working local example.",
+        "name": "Ava Bennett",
+        "priority": "low",
+        "service": "Other",
+        "status": "triaged",
+        "updated_at": "2026-12-05T10:00:00.000Z",
+        "version": 2
+      }
+    },
+    "FR-0008": {
+      "allowed_transitions": [
+        "triaged",
+        "cancelled"
+      ],
+      "events": [
+        {
+          "created_at": "2026-12-05T10:00:00.000Z",
+          "from_status": null,
+          "id": 18,
+          "kind": "created",
+          "note": "Received through the local intake API.",
+          "to_status": "new"
+        }
+      ],
+      "request": {
+        "company": "Clearwater Supply",
+        "created_at": "2026-12-05T09:00:00.000Z",
+        "email": "owen@example.test",
+        "id": "FR-0008",
+        "message": "Create a weekly inventory summary from two exported CSV files. Flag mismatched product identifiers and preserve enough detail for a manual review.",
+        "name": "Owen Blake",
+        "priority": "normal",
+        "service": "Automation",
+        "status": "new",
+        "updated_at": "2026-12-05T10:00:00.000Z",
+        "version": 1
+      }
+    }
+  },
+  "limit": 100,
+  "offset": 0,
+  "requests": [
+    {
+      "company": "Clearwater Supply",
+      "created_at": "2026-12-05T09:00:00.000Z",
+      "email": "owen@example.test",
+      "id": "FR-0008",
+      "message": "Create a weekly inventory summary from two exported CSV files. Flag mismatched product identifiers and preserve enough detail for a manual review.",
+      "name": "Owen Blake",
+      "priority": "normal",
+      "service": "Automation",
+      "status": "new",
+      "updated_at": "2026-12-05T10:00:00.000Z",
+      "version": 1
+    },
+    {
+      "company": "Forma Objects",
+      "created_at": "2026-12-05T09:00:00.000Z",
+      "email": "ava@example.test",
+      "id": "FR-0007",
+      "message": "Document the steps in our sample order-review process and identify a useful first automation. The output should be a short checklist and a working local example.",
+      "name": "Ava Bennett",
+      "priority": "low",
+      "service": "Other",
+      "status": "triaged",
+      "updated_at": "2026-12-05T10:00:00.000Z",
+      "version": 2
+    },
+    {
+      "company": "Common Table",
+      "created_at": "2026-12-05T09:00:00.000Z",
+      "email": "ethan@example.test",
+      "id": "FR-0006",
+      "message": "Build a small event page with accessible navigation. The sample copy and image selections are still awaiting review before the next implementation step.",
+      "name": "Ethan Rivers",
+      "priority": "normal",
+      "service": "Website",
+      "status": "blocked",
+      "updated_at": "2026-12-05T10:00:00.000Z",
+      "version": 4
+    },
+    {
+      "company": "Spruce Collective",
+      "created_at": "2026-12-05T09:00:00.000Z",
+      "email": "amira@example.test",
+      "id": "FR-0005",
+      "message": "Review a synthetic contact list and produce a report of invalid email addresses. Keep an original copy and explain every change in a separate file.",
+      "name": "Amira Cole",
+      "priority": "low",
+      "service": "Data cleanup",
+      "status": "completed",
+      "updated_at": "2026-12-05T10:00:00.000Z",
+      "version": 4
+    },
+    {
+      "company": "Northline Workshop",
+      "created_at": "2026-12-05T09:00:00.000Z",
+      "email": "leo@example.test",
+      "id": "FR-0004",
+      "message": "Turn workshop enquiry emails into structured requests for review. A first version should accept manual input and export records without sending any emails.",
+      "name": "Leo Morgan",
+      "priority": "high",
+      "service": "Automation",
+      "status": "in_progress",
+      "updated_at": "2026-12-05T10:00:00.000Z",
+      "version": 3
+    },
+    {
+      "company": "Morrow Books",
+      "created_at": "2026-12-05T09:00:00.000Z",
+      "email": "sofia@example.test",
+      "id": "FR-0003",
+      "message": "Create a focused page for our sample book club. Include the schedule, a short introduction and a clear enquiry form that works on a phone.",
+      "name": "Sofia Park",
+      "priority": "normal",
+      "service": "Website",
+      "status": "triaged",
+      "updated_at": "2026-12-05T10:00:00.000Z",
+      "version": 2
+    },
+    {
+      "company": "Fieldwork Supply",
+      "created_at": "2026-12-05T09:00:00.000Z",
+      "email": "noah@example.test",
+      "id": "FR-0002",
+      "message": "Standardise a product spreadsheet before importing it. Highlight missing SKUs, inconsistent prices and duplicate rows without silently deleting data.",
+      "name": "Noah Ellis",
+      "priority": "normal",
+      "service": "Data cleanup",
+      "status": "new",
+      "updated_at": "2026-12-05T10:00:00.000Z",
+      "version": 1
+    },
+    {
+      "company": "Cedar Studio",
+      "created_at": "2026-12-05T09:00:00.000Z",
+      "email": "maya@example.test",
+      "id": "FR-0001",
+      "message": "Connect our invoice intake to a clean review queue. We need required fields, duplicate protection and a reliable CSV handoff before anything reaches accounting.",
+      "name": "Maya Reed",
+      "priority": "high",
+      "service": "Automation",
+      "status": "new",
+      "updated_at": "2026-12-05T10:00:00.000Z",
+      "version": 1
+    }
+  ],
+  "total": 8
+}

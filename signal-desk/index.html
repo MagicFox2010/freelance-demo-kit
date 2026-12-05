@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Signal Desk: a working sales analytics demonstration with local CSV import, refund-aware metrics and clear data quality reporting.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Signal Desk - Sales overview</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="#main" aria-label="Signal Desk overview"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24V15M13 24V7M22 24V11M29 24V3"/></svg><span>signal<span class="brand-light">desk</span></span></a>
+    <div class="workspace"><span class="workspace-symbol">S</span><div><strong>Studio Supply</strong><span>Demo workspace</span></div></div>
+    <nav>
+      <a class="nav-link active" href="#main" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6v6zM14 10V4h6v6zM4 20v-6h6v6zM14 20v-6h6v6z"/></svg>Overview</a>
+      <a class="nav-link" href="#transactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Transactions</a>
+      <a class="nav-link" href="#quality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/></svg>Data quality<span id="nav-rejected" class="nav-count">4</span></a>
+    </nav>
+    <div class="sidebar-bottom"><span class="privacy-dot"></span><strong>Private by default</strong><p>Files stay in this browser. Nothing is uploaded or saved after refresh.</p><a href="#import-panel" id="sidebar-import">CSV import guide <span aria-hidden="true">↗</span></a></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="page-header">
+      <div><div class="title-row"><h1>Sales overview</h1><span class="demo-badge" id="dataset-badge">Fictitious demo data</span></div><p>Understand your sales. Keep the details in view.</p></div>
+      <div class="header-actions"><button class="button secondary" id="export-transactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg>Export CSV</button><button class="button primary" id="toggle-import" aria-expanded="false" aria-controls="import-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 16v5h16v-5"/></svg>Import data</button></div>
+    </header>
+    <section id="import-panel" class="import-panel" aria-labelledby="import-title" hidden>
+      <div class="import-top"><div><h2 id="import-title">Bring your transactions</h2><p>UTF-8 CSV, up to 2 MB and 10,000 rows. Amounts are USD. Import replaces the current dataset.</p></div><button class="text-button" id="close-import">Close import</button></div>
+      <div class="import-actions"><label class="file-button button primary" for="file-input">Choose CSV file</label><input id="file-input" class="visually-hidden" type="file" accept=".csv,text/csv"><button class="button secondary" id="download-sample">Download sample</button><button class="text-button" id="reset-demo">Reset to demo</button><span id="import-status" role="status"></span></div>
+      <details class="schema-details"><summary>CSV schema and validation rules</summary><p>Required columns, in any order:</p><code class="schema">transaction_id,order_id,date,channel,product,type,amount_usd,refund_of</code><p>Each row is a sale line or refund. Use unique transaction IDs, YYYY-MM-DD dates and positive decimal amounts. A refund names its sale in <code>refund_of</code>; its order, channel and product must match. Partial refunds cannot exceed the sale in total. Include original sales even when they occurred before your selected period.</p><p>The first structurally valid occurrence of an ID is checked; repeats are rejected. Blank records and malformed values are reported, not silently dropped. Broken CSV syntax leaves the current dataset unchanged.</p></details>
+      <p id="import-error" class="error-message" role="alert" hidden></p>
+    </section>
+    <section class="filter-bar" aria-label="Dashboard filters">
+      <div class="period-shortcuts" aria-label="Quick date range"><button class="period-button" data-period="7" aria-pressed="false">7 days</button><button class="period-button selected" data-period="30" aria-pressed="true">30 days</button><button class="period-button" data-period="all" aria-pressed="false">All dates</button></div>
+      <div class="date-fields"><label for="start-date">From<input type="date" id="start-date" min="1900-01-01" max="2100-12-31" required></label><span class="date-separator" aria-hidden="true">-</span><label for="end-date">To<input type="date" id="end-date" min="1900-01-01" max="2100-12-31" required></label></div>
+      <label for="channel-filter">Channel<select id="channel-filter"><option value="">All channels</option></select></label>
+      <label for="product-filter">Product<select id="product-filter"><option value="">All products</option></select></label>
+    </section>
+    <p id="filter-error" class="error-message" role="alert" hidden></p>
+    <div class="dataset-strip"><span><span class="status-dot"></span><strong id="dataset-name">Studio Supply sample</strong><span id="accepted-label"></span></span><button class="quality-jump" id="quality-jump"><span id="quality-summary"></span><span aria-hidden="true">→</span></button></div>
+    <p id="live-summary" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    <div id="dashboard-results">
+      <section class="metrics" aria-label="Key metrics">
+        <article class="metric metric-featured"><h2>Net revenue</h2><strong id="metric-net" class="metric-value">$0.00</strong><div id="compare-net" class="comparison"></div><p id="metric-refund-note"></p></article>
+        <article class="metric"><h2>Gross sales</h2><strong id="metric-gross" class="metric-value">$0.00</strong><div id="compare-gross" class="comparison"></div><p>Before refunds · imported sale amounts</p></article>
+        <article class="metric"><h2>Orders</h2><strong id="metric-orders" class="metric-value">0</strong><div id="compare-orders" class="comparison"></div><p>Distinct orders with sales in this view</p></article>
+        <article class="metric"><h2>Average order value</h2><strong id="metric-aov" class="metric-value">—</strong><div id="compare-aov" class="comparison"></div><p>Gross sales ÷ orders · rounded to cents</p></article>
+      </section>
+      <p class="comparison-context" id="comparison-context"></p>
+      <div class="analysis-grid">
+        <section class="panel trend-panel" aria-labelledby="trend-title"><div class="panel-heading"><div><h2 id="trend-title">Revenue over time</h2><p id="trend-period"></p></div><div class="legend"><span><i class="legend-gross"></i>Sales</span><span><i class="legend-refund"></i>Refunds</span><span><i class="legend-net"></i>Net</span></div></div><div id="trend-chart" class="trend-chart"></div><details class="chart-details"><summary>View chart data</summary><div class="table-scroll" tabindex="0" aria-label="Revenue chart data"><table><thead><tr><th scope="col">Period start</th><th scope="col" class="number">Sales</th><th scope="col" class="number">Refunds</th><th scope="col" class="number">Net</th></tr></thead><tbody id="chart-table"></tbody></table></div></details></section>
+        <section class="panel channel-panel" aria-labelledby="channel-title"><div class="panel-heading"><div><h2 id="channel-title">Where sales come from</h2><p>Gross sales by channel</p></div></div><div id="channel-chart" class="channel-chart"></div><div class="channel-footnote">Refunds are counted on the day they happen, including sales from earlier periods.</div></section>
+      </div>
+      <section class="panel products-panel" aria-labelledby="products-title"><div class="panel-heading"><div><h2 id="products-title">Product performance</h2><p>Ranked by net revenue in this view</p></div><span class="small-note">USD</span></div><div class="table-scroll" tabindex="0" aria-label="Product performance table"><table><thead><tr><th scope="col">Product</th><th scope="col" class="number">Orders</th><th scope="col" class="number">Gross sales</th><th scope="col" class="number">Refunds</th><th scope="col" class="number">Net revenue</th></tr></thead><tbody id="products-table"></tbody></table></div></section>
+      <section class="panel" id="transactions" aria-labelledby="transactions-title"><div class="panel-heading"><div><h2 id="transactions-title">Transactions</h2><p id="transaction-count"></p></div><button class="text-button" id="sort-date" aria-label="Sort transactions by date ascending">Newest first <span aria-hidden="true">↓</span></button></div><div class="table-scroll" tabindex="0" aria-label="Transaction table"><table class="transactions-table"><thead><tr><th scope="col">Transaction / order</th><th scope="col">Date</th><th scope="col">Product</th><th scope="col">Channel</th><th scope="col">Type</th><th scope="col" class="number">Net effect</th></tr></thead><tbody id="transactions-table"></tbody></table></div><div class="pagination"><span id="page-label"></span><div><button class="button small secondary" id="previous-page">Previous</button><button class="button small secondary" id="next-page">Next</button></div></div></section>
+    </div>
+    <section class="panel quality-panel" id="quality" aria-labelledby="quality-title"><div class="panel-heading"><div><h2 id="quality-title">Data quality</h2><p>Entire imported file · excluded records do not enter the metrics</p></div><button class="button small secondary" id="export-quality">Export quality report</button></div><div class="quality-counts" id="quality-counts"></div><details id="quality-details"><summary id="quality-details-label">Inspect excluded records</summary><p class="small-note" id="quality-detail-note"></p><div class="table-scroll" tabindex="0" aria-label="Excluded records"><table><thead><tr><th scope="col">CSV record</th><th scope="col">Issue</th><th scope="col">What to fix</th></tr></thead><tbody id="quality-table"></tbody></table></div></details></section>
+    <footer class="page-footer"><span>Signal Desk · Self-initiated portfolio demonstration</span><span>Fictitious sample business. Local calculations, no forecasts.</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

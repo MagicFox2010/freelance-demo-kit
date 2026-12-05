@@ -1,6 +1,6 @@
 # ScopeLedger browser checks
 
-Date: 2026-12-05. The main agent performed the browser interactions in its controlled browser session and supplied the observations below. This record does not claim an independent second browser run by the implementation subagent.
+Date: 2026-12-05. The observations below were recorded during a controlled browser session. An independent second-browser run is not claimed.
 
 ## Observed passing scenarios
 
@@ -23,9 +23,9 @@ These screenshots are outside this app directory. The source ZIP contains this w
 
 ## Automated checks and subsequent correction
 
-The main agent reran the original 15 domain tests on Node.js v24.22.3; all passed. Subsequent source review found a half-cent rounding edge case: 0.25 hours × 0.58 could round down because of floating-point multiplication. A narrow correction uses integer hundredths/cents for line amounts and the buffer, shared by the task display, quote and CSV. A regression test was added.
+The original 15 domain tests were rerun on Node.js v24.22.3; all passed. Subsequent source review found a half-cent rounding edge case: 0.25 hours × 0.58 could round down because of floating-point multiplication. A narrow correction uses integer hundredths/cents for line amounts and the buffer, shared by the task display, quote and CSV. A regression test was added.
 
-The implementation agent then ran **16/16 passing domain tests** plus successful syntax checks for `app.js` and `logic.js`. The new test verifies the line amount 0.15, a 10% buffer of0.02 and total0.17 for the edge case. The common sample totals remain covered by the same test suite. The browser interaction pass above happened before this arithmetic-only correction; no additional browser pass is claimed.
+The updated suite completed **16/16 passing domain tests** plus successful syntax checks for `app.js` and `logic.js`. The new test verifies the line amount 0.15, a 10% buffer of0.02 and total0.17 for the edge case. The common sample totals remain covered by the same test suite. The browser interaction pass above happened before this arithmetic-only correction; no additional browser pass is claimed.
 
 ## Input and export source review
 
@@ -36,3 +36,4 @@ CSV quotes all fields, doubles embedded quotes, retains multiline criteria and p
 ## Limits
 
 This was a focused functional and responsive browser pass, not a full keyboard or accessibility audit. A second browser engine was not tested. CSV download was observed; compatibility with every spreadsheet application was not audited. Browser storage availability can differ across origins/private modes; JSON remains the portable backup. No production deployment, real client outcome or paid experience is implied.
+

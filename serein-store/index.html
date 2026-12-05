@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Serein : concept de boutique pour la maison. Huit produits fictifs, une sélection et un panier de démonstration.">
+  <meta name="theme-color" content="#f6f3ec"><title>Serein — Les objets du quotidien</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/Newsreader.ttf" as="font" type="font/ttf" crossorigin>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#collection">Aller à la collection</a>
+  <div class="demo-banner">Une boutique imaginaire, des interactions réelles. <span>Aucun achat possible.</span></div>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#" aria-label="Serein, accueil">serein<span>.</span></a>
+    <p class="masthead-note">Des objets simples.<br>Une maison à soi.</p>
+    <button class="cart-trigger" id="open-cart"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z M8 9V6a4 4 0 0 1 8 0v3"/></svg><span>Mon panier</span><span class="cart-count" id="cart-count">0</span></button>
+  </header>
+  <nav class="main-nav wrap" aria-label="Navigation principale"><a class="current" href="#collection">La collection</a><a href="#esprit">L’esprit Serein</a><button id="open-info">Livraison &amp; concept</button></nav>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy"><h1 id="hero-title">Le goût des<br>choses simples.</h1><p>Des matières calmes, des formes utiles.<br>Quelques objets pour habiter le quotidien.</p><a class="text-link" href="#collection">Explorer la collection <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+      <figure class="hero-visual"><img src="assets/hero.jpg" alt="Bols en céramique, bois et ustensiles réunis dans une cuisine lumineuse" width="1600" height="1067" fetchpriority="high"><figcaption>La cuisine, tout simplement.</figcaption></figure>
+    </section>
+    <section class="collection wrap" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading"><h2 id="collection-title">À portée de main.</h2><p>8 objets imaginés pour la maison.</p></div>
+      <div class="catalog-controls"><div class="categories" id="categories" role="group" aria-label="Filtrer par catégorie"></div><div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><label class="sr-only" for="search">Rechercher un objet</label><input id="search" type="search" placeholder="Rechercher un objet" maxlength="120"></div></div>
+      <div class="results-toolbar"><p id="result-count" role="status"></p><label class="sort-label" for="sort">Trier par <select id="sort"><option value="selection">Notre sélection</option><option value="price-asc">Prix croissant</option><option value="price-desc">Prix décroissant</option><option value="name">Nom A–Z</option></select></label></div>
+      <div class="product-grid" id="product-grid"></div>
+      <div id="empty-results" class="empty-results" hidden><h3>Aucun objet pour cette recherche.</h3><p>Essayez « bois », « lin » ou une autre catégorie.</p><button class="button secondary" id="reset-filters">Voir toute la collection</button></div>
+      <p class="image-note">Photographies d’ambiance. Produits, prix et stocks fictifs.</p>
+    </section>
+    <section class="spirit wrap" id="esprit"><h2>Moins d’objets.<br>Plus de place pour vivre.</h2><div><p>Serein est une exploration de la maison : le bol qu’on choisit le matin, le linge qu’on pose sur la table, le bois qu’on garde à portée de main.</p><p>Cette collection inventée donne forme à une boutique simple, attentive aux objets et facile à parcourir.</p><button class="text-link" id="about-concept">À propos de ce concept <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></section>
+  </main>
+  <footer class="wrap"><a href="#" class="wordmark">serein<span>.</span></a><p>Concept de boutique · marque fictive<br>Aucun paiement, aucune commande, aucun suivi publicitaire.</p><a href="README.md">Voir le projet</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <p id="storage-note" class="storage-note" role="status" hidden></p>
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="detail-name"><button class="icon-button close" data-close="product-dialog" aria-label="Fermer la fiche produit" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="product-detail"></div></dialog>
+  <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title"><div class="dialog-heading"><h2 id="cart-title">Votre sélection.</h2><button class="icon-button" data-close="cart-dialog" aria-label="Fermer le panier" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="cart-disclaimer">Panier de démonstration. Aucun article n’est réservé.</p><div id="cart-lines"></div><div id="cart-summary"></div><p class="local-note">Votre sélection reste dans ce navigateur. Aucun compte nécessaire.</p></dialog>
+  <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title"><div class="dialog-heading"><h2 id="info-title">Un concept, en toute clarté.</h2><button class="icon-button" data-close="info-dialog" aria-label="Fermer les informations" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p>Serein est une marque fictive. Ce projet personnel présente une expérience de boutique : catalogue, recherche, panier et export d’un récapitulatif.</p><h3>Une livraison simulée</h3><ul><li>France métropolitaine : 5,90 €, offerte dès 80 € d’articles.</li><li>Belgique : 9,90 €, offerte dès 120 € d’articles.</li><li>Retrait fictif : 0 €.</li><li>Panier vide : aucun frais. Aucune taxe calculée.</li></ul><p>Ces règles servent uniquement à essayer le calcul. Il n’y a ni adresse réelle de retrait, ni transporteur, ni délai de livraison promis.</p><h3>Vos données</h3><p>Seuls les identifiants des articles, leurs quantités et la destination de simulation sont conservés localement. Aucune information personnelle n’est demandée. L’export JSON reste sur votre appareil.</p><h3>Les images</h3><p>Les photographies sont illustratives et ne représentent pas une offre réelle. Leurs sources et licences sont documentées dans le projet.</p></dialog>
+  <noscript><div class="noscript">Activez JavaScript pour parcourir le catalogue et essayer le panier. Aucun achat réel n’est proposé.</div></noscript>
+</body>
+</html>

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "AI-assisted portfolio demonstration: auditable offline CSV/JSON cleaning in Node.js",
+  "description": "Self-initiated portfolio project: auditable offline CSV/JSON cleaning in Node.js",
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test",

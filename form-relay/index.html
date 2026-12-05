@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FormRelay: a working, self-initiated demonstration of reliable request intake, review and export.">
+  <title>FormRelay — Request inbox</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="FormRelay home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 10h14M9 16h10M9 22h6m7-3 3 3-3 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>FormRelay</a>
+    <nav aria-label="Workspace"><button class="nav-button active" data-view="inbox" aria-current="page">Inbox <span id="nav-count">—</span></button><button class="nav-button" data-view="intake">Intake form</button></nav>
+    <span class="demo-badge">Demo workspace</span>
+  </header>
+  <div id="mode-banner" class="mode-banner" role="status">Connecting to your local workspace…</div>
+  <main id="main" tabindex="-1">
+    <section id="inbox-view" class="view" aria-labelledby="inbox-title">
+      <div class="page-heading"><div><h1 id="inbox-title">Every request.<br class="small-only"> A clear next step.</h1><p>One inbox for intake, review and a clean handoff.</p></div><button class="button primary" data-view="intake"><span aria-hidden="true">+</span> New request</button></div>
+      <div class="workspace-meta"><span id="summary">Loading requests…</span><span class="connection"><span id="connection-dot" class="dot"></span><span id="connection-label">Connecting</span></span></div>
+      <div class="workspace">
+        <section class="queue" aria-label="Request list">
+          <div class="toolbar"><label class="search-field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><span class="sr-only">Search name, email, company or message</span><input id="search" type="search" maxlength="100" placeholder="Search requests" autocomplete="off"></label><label class="filter-label"><span class="sr-only">Filter by status</span><select id="status-filter"><option value="">All statuses</option><option value="new">New</option><option value="triaged">Triaged</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label><button id="refresh" class="icon-button" aria-label="Refresh inbox" title="Refresh inbox"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8A6.7 6.7 0 1 0 16 14M16.5 3v5h-5"/></svg></button></div>
+          <p id="list-error" class="error-message" role="alert" hidden></p>
+          <div class="table-wrap"><table><caption class="sr-only">Requests. Open a request to review its details and available next steps.</caption><thead><tr><th scope="col">Request</th><th scope="col">Service</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Open</span></th></tr></thead><tbody id="request-rows"></tbody></table></div>
+          <div id="empty-state" class="empty-state" hidden><h2>No requests here yet</h2><p>Try another search or status, or add a synthetic request.</p><button id="clear-filters" class="button secondary">Clear filters</button></div>
+          <div class="queue-footer"><span id="page-count">—</span><div><button id="previous-page" class="text-button" disabled>Previous</button><button id="next-page" class="text-button" disabled>Next</button></div></div>
+          <div class="exports"><span>Export the complete workspace</span><div><button id="export-csv" class="text-button" disabled>CSV <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M3 11v3h10v-3"/></svg></button><button id="export-json" class="text-button" disabled>JSON <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M3 11v3h10v-3"/></svg></button></div></div>
+        </section>
+        <aside id="detail-panel" class="detail-panel" aria-label="Request details" aria-busy="false"><div class="detail-placeholder"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="5" width="23" height="30" rx="3"/><path d="M15 13h11M15 20h11M15 27h6"/></svg><h2>Ready for review</h2><p>Open a request to see the brief, move it forward and follow its history.</p></div></aside>
+      </div>
+    </section>
+    <section id="intake-view" class="view" aria-labelledby="intake-title" hidden>
+      <div class="intake-layout"><div class="intake-intro"><h1 id="intake-title">A good handoff<br>starts here.</h1><p>Give the next person enough context to take the first step.</p><ol class="intake-steps"><li><span>1</span><div><strong>Capture the essentials</strong><p>A contact, a service and a clear request.</p></div></li><li><span>2</span><div><strong>Keep one reliable record</strong><p>Retries and identical submissions link to the same request.</p></div></li><li><span>3</span><div><strong>Move work forward</strong><p>Review, update the status and export the record.</p></div></li></ol><p class="demo-note">This is a self-initiated demonstration. Use synthetic details only. No email is sent.</p></div>
+      <div class="intake-form-wrap"><h2>New request</h2><p class="form-subtitle">Fields marked <span aria-hidden="true">*</span> are required.</p><div id="submit-result" class="submit-result" role="status" hidden></div><form id="intake-form">
+        <div class="field-pair"><div class="field"><label for="name">Your name <span aria-hidden="true">*</span></label><input id="name" name="name" required maxlength="100" autocomplete="off" placeholder="Alex Taylor" aria-describedby="name-error"><span id="name-error" class="field-error"></span></div><div class="field"><label for="email">Email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" required maxlength="254" autocomplete="off" placeholder="alex@example.test" aria-describedby="email-error"><span id="email-error" class="field-error"></span></div></div>
+        <div class="field"><label for="company">Company <span class="optional">Optional</span></label><input id="company" name="company" maxlength="120" autocomplete="off" placeholder="Sample Studio" aria-describedby="company-error"><span id="company-error" class="field-error"></span></div>
+        <div class="field-pair"><div class="field"><label for="service">Service <span aria-hidden="true">*</span></label><select id="service" name="service" required aria-describedby="service-error"><option value="">Choose a service</option><option>Website</option><option>Automation</option><option>Data cleanup</option><option>Other</option></select><span id="service-error" class="field-error"></span></div><div class="field"><label for="priority">Priority</label><select id="priority" name="priority" aria-describedby="priority-error"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option></select><span id="priority-error" class="field-error"></span></div></div>
+        <div class="field"><label for="message">What do you need? <span aria-hidden="true">*</span></label><textarea id="message" name="message" rows="5" required minlength="10" maxlength="3000" placeholder="Describe the outcome, the starting point and anything we should know." aria-describedby="message-hint message-error"></textarea><div class="field-hint"><span id="message-hint">At least 10 characters.</span><span id="message-count">0 / 3,000</span></div><span id="message-error" class="field-error"></span></div>
+        <p id="submit-error" class="error-message" role="alert" hidden></p><div class="form-actions"><button id="submit-request" type="submit" class="button primary" disabled>Submit request <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button><button type="button" id="fill-sample" class="text-button">Use sample details</button></div><p id="form-mode-note" class="small-note">Checking connection…</p>
+      </form></div></div>
+    </section>
+    <section id="run-guide" class="run-guide" hidden aria-labelledby="guide-title"><div><h2 id="guide-title">Run the working local demo</h2><p>Download the project source, open its <strong>form-relay</strong> folder and run these commands with Python 3.11 or later. No packages or accounts are needed.</p><pre><code>python server.py --seed-demo</code></pre><p>Then open <a href="http://127.0.0.1:8771/">http://127.0.0.1:8771/</a>. The local service stores requests on your computer in SQLite. This public preview is read-only.</p><p class="small-note">Local demonstration only: no authentication, real email delivery, payments or external integrations.</p></div><button id="close-guide" class="text-button">Close guide</button></section>
+  </main>
+  <footer><span>FormRelay <span class="footer-divider">/</span> A reliable start to the work.</span><button id="show-guide" class="text-button">How to run locally <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></button></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="noscript">Enable JavaScript to explore this demo. The working API can also be used directly after starting the local server.</p></noscript>
+</body>
+</html>

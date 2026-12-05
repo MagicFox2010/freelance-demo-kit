@@ -1,0 +1,9 @@
+{
+  "name": "signal-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local sales analytics and transaction quality dashboard",
+  "scripts": { "test": "node --test", "start": "node scripts/serve.mjs" },
+  "engines": { "node": ">=20" }
+}

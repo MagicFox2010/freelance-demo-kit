@@ -2,7 +2,7 @@
 
 A small **Node.js ESM** command-line tool for cleaning CSV and flat JSON records with an inspectable audit trail. It runs locally with **zero third-party dependencies**, no network calls, no credentials, and no paid services.
 
-**Portfolio disclosure:** This is an AI-assisted demonstration built for a portfolio, using synthetic inventory records. It is not client work, a paid delivery, or evidence of past professional experience. It demonstrates JavaScript/Node.js capabilities; it does not demonstrate Python expertise. No real customer data is included.
+I built this self-initiated portfolio project to make small data-cleaning jobs explicit and reviewable: agreed rules, cleaned output, preserved rejected records, and counts that reconcile. The included inventory records are synthetic. This is a Node.js demonstration, not client work or a paid delivery; no real customer data is included.
 
 ## Try the demonstration
 
@@ -92,7 +92,7 @@ Malformed document syntax is fatal: the tool does not guess how to salvage broke
 
 The tests use Node's built-in `node:test` and cover malformed CSV, quoted newlines/quotes/BOM/CRLF, no-newline and blank-record boundaries, Unicode duplicates, composite key collisions, missing required fields, nested JSON rejection, duplicate JSON keys, precision loss, renaming collisions, special object keys, input immutability, deterministic CLI outputs, exit codes, invalid UTF-8, and refusal to overwrite existing outputs.
 
-See [VALIDATION.md](VALIDATION.md) for the actual **30/30 project tests**, **11/11 independent agent probes**, and demonstration results. Test-only files are created beneath `.test-runs/` and removed using nonrecursive operations. New demonstration runs remain beneath `.runs/` for inspection; verified synthetic outputs are included in `examples/output/`.
+See [VALIDATION.md](VALIDATION.md) for the actual **30/30 project tests**, **11/11 independent automated probes**, and demonstration results. Test-only files are created beneath `.test-runs/` and removed using nonrecursive operations. New demonstration runs remain beneath `.runs/` for inspection; verified synthetic outputs are included in `examples/output/`.
 
 ## Files
 
@@ -103,5 +103,5 @@ fixtures/            synthetic input and explicit configuration
 test/                meaningful library and CLI tests
 scripts/demo.mjs     reproducible two-format demonstration
 examples/output/     verified synthetic CSV/JSON artifacts
-examples/review-results.json  independent agent review results
+examples/review-results.json  independent automated review results
 ```

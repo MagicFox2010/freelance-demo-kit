@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-05",
+  "browser": "Chromium / Microsoft Edge headless",
+  "passed": 13,
+  "checks": [
+    "8 products and all images loaded",
+    "accent search, empty state, reset and category filter",
+    "numeric price sorting rendered",
+    "product details and Escape restore focus",
+    "cart quantities, stock cap and France shipping rendered",
+    "quantity decrease and independent delivery rules rendered",
+    "actual downloaded JSON has exact amounts and non-order flags",
+    "keyboard focus stays in open cart dialog",
+    "cart and region survive reload",
+    "no horizontal overflow at 360, 390, 768 and 1440 px",
+    "removal produces usable empty cart and no export action",
+    "blocked local storage warns while cart stays usable",
+    "no browser exceptions or external runtime requests"
+  ],
+  "errors": [],
+  "externalRequests": []
+}

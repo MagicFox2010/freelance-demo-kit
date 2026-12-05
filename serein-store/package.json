@@ -1,0 +1,9 @@
+{
+  "name": "serein-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fictional French homeware storefront with tested cart and quote export",
+  "scripts": { "test": "node --test tests/*.test.mjs", "start": "node scripts/serve.mjs" },
+  "engines": { "node": ">=22" }
+}

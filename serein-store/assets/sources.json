@@ -1,0 +1,58 @@
+[
+  {
+    "file": "assets/hero.jpg",
+    "source": "https://unsplash.com/photos/various-ceramic-bowls-and-kitchen-utensils-arranged-decoratively-BU25z-gf4N4",
+    "author": "Magdalena Raczka",
+    "license": "https://unsplash.com/license",
+    "image": "https://images.unsplash.com/photo-1772453609632-2f4aa857f56e?auto=format&fit=crop&w=1600&q=82&fm=jpg"
+  },
+  {
+    "file": "assets/linen.jpg",
+    "source": "https://unsplash.com/photos/stack-of-linen-napkins-and-ceramic-cups-on-table-IIXtlWowNpQ",
+    "author": "Eric Human",
+    "license": "https://unsplash.com/license",
+    "image": "https://images.unsplash.com/photo-1770731206301-43a9683f3438?auto=format&fit=crop&w=900&q=82&fm=jpg"
+  },
+  {
+    "file": "assets/bowls.jpg",
+    "source": "https://unsplash.com/photos/white-ceramic-bowl-on-white-wooden-shelf-RHOqlqbqKMY",
+    "author": "Luisa Brimble",
+    "license": "https://unsplash.com/license",
+    "image": "https://images.unsplash.com/photo-1592178036198-643be8999665?auto=format&fit=crop&w=900&q=82&fm=jpg"
+  },
+  {
+    "file": "assets/board.jpg",
+    "source": "https://unsplash.com/photos/a-wooden-cutting-board-sitting-on-top-of-a-counter-uOnV307bZJw",
+    "author": "Clay Banks",
+    "license": "https://unsplash.com/license",
+    "image": "https://images.unsplash.com/photo-1712925975246-7b1b8df829e2?auto=format&fit=crop&w=900&q=82&fm=jpg"
+  },
+  {
+    "file": "assets/spoons.jpg",
+    "source": "https://unsplash.com/photos/brown-wooden-spoons-on-ceramic-canister-on-white-top-surface-68CDDj03rks",
+    "author": "Good Days Digital",
+    "license": "https://unsplash.com/license",
+    "image": "https://images.unsplash.com/photo-1520981825232-ece5fae45120?auto=format&fit=crop&w=900&q=82&fm=jpg"
+  },
+  {
+    "file": "assets/cup.jpg",
+    "source": "https://unsplash.com/photos/white-ceramic-mug-beside-clear-glass-mug-on-brown-wooden-table-wbIrp4c_8Qw",
+    "author": "Louis Hansel",
+    "license": "https://unsplash.com/license",
+    "image": "https://images.unsplash.com/photo-1598099968270-f7a302af6d50?auto=format&fit=crop&w=900&q=82&fm=jpg"
+  },
+  {
+    "file": "assets/tray.jpg",
+    "source": "https://unsplash.com/photos/a-wooden-tray-with-a-glass-bowl-and-a-spoon-gnOymkmnKHI",
+    "author": "Oleksandra Bardash",
+    "license": "https://unsplash.com/license",
+    "image": "https://images.unsplash.com/photo-1675856080302-c11c82edbb2f?auto=format&fit=crop&w=900&q=82&fm=jpg"
+  },
+  {
+    "file": "assets/mug.jpg",
+    "source": "https://unsplash.com/photos/black-ceramic-mug-on-brown-wooden-table-cmQ13SkCZmc",
+    "author": "John Forson",
+    "license": "https://unsplash.com/license",
+    "image": "https://images.unsplash.com/photo-1518358246973-95637f1df901?auto=format&fit=crop&w=900&q=82&fm=jpg"
+  }
+]
